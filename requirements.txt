@@ -1,0 +1,12 @@
+pandas
+numpy
+scikit-learn
+lightgbm
+shap
+faker
+streamlit
+plotly
+joblib
+fastapi
+uvicorn
+pytest

@@ -1,0 +1,9 @@
+entity_id,predicted_type,risk_score,rationale
+usr-rushmartin,credential_stuffing,0.9999999908065488,Flagged due to many identities from one source IP (22 identities) + authentication failure + abnormal session duration.
+usr-xjohnson,credential_stuffing,0.9953464444680248,Flagged due to many identities from one source IP (17 identities) + abnormal session duration + authentication failure.
+usr-manuel12,brute_force,0.995292554609136,Flagged due to burst of failed logins in a short window (22 failures) + authentication failure + unusual access hour.
+usr-manuel12,brute_force,0.995292554609136,Flagged due to burst of failed logins in a short window (21 failures) + authentication failure + unusual access hour.
+usr-manuel12,brute_force,0.995292554609136,Flagged due to burst of failed logins in a short window (17 failures) + authentication failure + unusual access hour.
+usr-manuel12,brute_force,0.995292554609136,Flagged due to burst of failed logins in a short window (20 failures) + authentication failure + unusual access hour.
+usr-manuel12,brute_force,0.995292554609136,Flagged due to burst of failed logins in a short window (18 failures) + authentication failure + unusual access hour.
+usr-manuel12,brute_force,0.995292554609136,Flagged due to burst of failed logins in a short window (16 failures) + authentication failure + unusual access hour.

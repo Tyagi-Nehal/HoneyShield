@@ -1,0 +1,91 @@
+{
+  "roc_auc": 0.992,
+  "budgets": {
+    "top_1pct": {
+      "n_sessions": 136,
+      "precision": 1.0,
+      "recall": 0.2793
+    },
+    "top_3pct": {
+      "n_sessions": 408,
+      "precision": 0.9387,
+      "recall": 0.7864
+    },
+    "top_5pct": {
+      "n_sessions": 681,
+      "precision": 0.5815,
+      "recall": 0.8131
+    }
+  },
+  "alert_budget_sessions": 136,
+  "precision_at_budget": 1.0,
+  "recall_at_budget": 0.2793,
+  "false_positive_rate_at_budget": 0.0,
+  "classification_report": {
+    "brute_force": {
+      "precision": 0.9765625,
+      "recall": 0.8389261744966443,
+      "f1-score": 0.9025270758122743,
+      "support": 149.0
+    },
+    "credential_stuffing": {
+      "precision": 0.8529411764705882,
+      "recall": 0.9731543624161074,
+      "f1-score": 0.9090909090909091,
+      "support": 149.0
+    },
+    "device_spoofing": {
+      "precision": 1.0,
+      "recall": 0.9333333333333333,
+      "f1-score": 0.9655172413793104,
+      "support": 15.0
+    },
+    "impossible_travel": {
+      "precision": 0.1794871794871795,
+      "recall": 0.4375,
+      "f1-score": 0.2545454545454545,
+      "support": 16.0
+    },
+    "insider_drift": {
+      "precision": 0.9615384615384616,
+      "recall": 0.5681818181818182,
+      "f1-score": 0.7142857142857143,
+      "support": 44.0
+    },
+    "lateral_movement": {
+      "precision": 0.8,
+      "recall": 0.13793103448275862,
+      "f1-score": 0.23529411764705882,
+      "support": 29.0
+    },
+    "low_and_slow_exfiltration": {
+      "precision": 0.9705882352941176,
+      "recall": 0.38823529411764707,
+      "f1-score": 0.5546218487394958,
+      "support": 85.0
+    },
+    "normal": {
+      "precision": 0.9920544835414302,
+      "recall": 0.9974132684114425,
+      "f1-score": 0.9947266588262074,
+      "support": 13144.0
+    },
+    "accuracy": 0.9876751522265425,
+    "macro avg": {
+      "precision": 0.841646504541472,
+      "recall": 0.6593344106799689,
+      "f1-score": 0.6913261275408031,
+      "support": 13631.0
+    },
+    "weighted avg": {
+      "precision": 0.9887784950951628,
+      "recall": 0.9876751522265425,
+      "f1-score": 0.9866164424648854,
+      "support": 13631.0
+    }
+  },
+  "n_train": 32206,
+  "n_test": 13631,
+  "cold_start_test_sessions": 411,
+  "test_anomaly_rate": 0.0357
+}
