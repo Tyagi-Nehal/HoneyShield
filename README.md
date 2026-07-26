@@ -28,6 +28,20 @@ concept drift, explainability, and cold-start entities.
    identities per source IP in 1hr, distinct resources touched per hour) —
    this is what makes the system sequence-aware rather than scoring static
    snapshots.
+
+   **Why engineered windowed features instead of an LSTM/GRU, Transformer,
+   or graph-based sequence model:** those architectures were considered and
+   deliberately not used here. They would each require either large volumes
+   of per-entity sequence history we don't have for cold-start entities, or
+   a graph structure we'd need to justify beyond this dataset's actual
+   entity-resource relationships. More importantly, a recurrent or graph
+   model's internal state is not directly attributable to a human-readable
+   reason the way an engineered feature is — and per-alert explainability
+   (§4) is itself a required deliverable here, not just a nice-to-have.
+   Windowed burst/rate features give the same sequence-awareness (the model
+   sees *patterns over time*, not just a single static row) while keeping
+   every flagged alert traceable to a specific, nameable signal a SOC
+   analyst can verify. This is a deliberate design tradeoff, not a gap.
 3. **`src/models/train.py`** — trains two complementary components:
    - An **IsolationForest** (unsupervised) that provides a robust,
      label-free anomaly score — critical for cold-start entities and as a
