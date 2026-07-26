@@ -28,14 +28,25 @@ df, metrics = load_data()
 
 st.title("🛡️ Behavioral Anomaly Detection — Analyst Console")
 st.caption("AI-powered access-log monitoring | Honeywell Hackathon — Question 4")
+st.markdown(
+    "This console ranks login/access sessions by how suspicious the AI "
+    "thinks they are, and explains **why** each one was flagged. Adjust "
+    "the alert budget on the left to see how many sessions an analyst "
+    "would need to review at different levels of strictness."
+)
 
-# KPI row
+# KPI row -- precision and recall shown at the SAME budget (top 3%) so
+# they're directly comparable, not two different percentages side by side
 c1, c2, c3, c4, c5 = st.columns(5)
-c1.metric("ROC-AUC", f"{metrics['roc_auc']:.3f}")
+c1.metric("ROC-AUC", f"{metrics['roc_auc']:.3f}",
+          help="Overall ability to separate normal from anomalous sessions. 1.0 = perfect.")
 c2.metric("Sessions Scored", f"{metrics['n_test']:,}")
-c3.metric("True Anomaly Rate", f"{metrics['test_anomaly_rate']*100:.2f}%")
-c4.metric("Precision @ Top 1%", f"{metrics['budgets']['top_1pct']['precision']*100:.0f}%")
-c5.metric("Recall @ Top 3%", f"{metrics['budgets']['top_3pct']['recall']*100:.0f}%")
+c3.metric("True Anomaly Rate", f"{metrics['test_anomaly_rate']*100:.2f}%",
+          help="What fraction of all sessions were actually attacks.")
+c4.metric("Precision @ Top 3%", f"{metrics['budgets']['top_3pct']['precision']*100:.0f}%",
+          help="If an analyst reviews the top 3% riskiest sessions, this % of them are genuinely attacks.")
+c5.metric("Recall @ Top 3%", f"{metrics['budgets']['top_3pct']['recall']*100:.0f}%",
+          help="Of ALL real attacks in the data, this % were caught within that same top 3% review.")
 
 st.divider()
 
@@ -75,11 +86,23 @@ with right:
 
 with left:
     st.subheader(f"Ranked Alert Queue (top {alert_budget_pct}% = {len(alert_queue)} sessions)")
-    display_cols = ["rank", "entity_id", "entity_type", "predicted_type",
-                     "risk_score", "is_cold_start", "rationale"]
+    st.caption("Sorted by risk score, highest first. Widen your browser or scroll "
+               "the table horizontally to read the full explanation for each alert.")
+    display_cols = ["rank", "entity_id", "predicted_type", "risk_score",
+                     "is_cold_start", "rationale"]
+    table = alert_queue[display_cols].copy()
+    table["is_cold_start"] = table["is_cold_start"].map({1: "Yes", 0: "No"})
     st.dataframe(
-        alert_queue[display_cols].style.format({"risk_score": "{:.3f}"}),
-        use_container_width=True, height=420,
+        table,
+        use_container_width=True, height=420, hide_index=True,
+        column_config={
+            "rank": st.column_config.NumberColumn("Rank", width="small"),
+            "entity_id": st.column_config.TextColumn("Entity", width="medium"),
+            "predicted_type": st.column_config.TextColumn("Attack Type", width="medium"),
+            "risk_score": st.column_config.NumberColumn("Risk Score", format="%.3f", width="small"),
+            "is_cold_start": st.column_config.TextColumn("New User?", width="small"),
+            "rationale": st.column_config.TextColumn("Why Flagged", width="large"),
+        },
     )
 
 st.divider()
@@ -126,9 +149,19 @@ if selected_session:
     # Entity history
     st.markdown(f"**Recent history for `{row['entity_id']}`**")
     hist = df[df["entity_id"] == row["entity_id"]].sort_values("rank")
-    st.dataframe(hist[["rank", "predicted_type", "risk_score", "auth_failed",
-                        "geo_distance_km", "is_new_resource"]].head(10),
-                 use_container_width=True)
+    st.dataframe(
+        hist[["rank", "predicted_type", "risk_score", "auth_failed",
+              "geo_distance_km", "is_new_resource"]].head(10),
+        use_container_width=True, hide_index=True,
+        column_config={
+            "rank": st.column_config.NumberColumn("Rank", width="small"),
+            "predicted_type": st.column_config.TextColumn("Attack Type"),
+            "risk_score": st.column_config.NumberColumn("Risk Score", format="%.3f"),
+            "auth_failed": st.column_config.TextColumn("Login Failed?"),
+            "geo_distance_km": st.column_config.NumberColumn("Distance from Usual Location (km)", format="%.0f"),
+            "is_new_resource": st.column_config.TextColumn("New Resource?"),
+        },
+    )
 
 st.divider()
 st.caption("System design note: this dashboard reads precomputed, batch-scored "

@@ -3842,7 +3842,7 @@ baad1f3d-29c8-49ed-9c21-44a50592e2bc,svc-henryschwartz,service_account,password,
 16ac43cb-9191-4ede-ae10-ccbe5e7dd68c,usr-michellecoleman,user,biometric,0,2.75,1.58,1,1,0,3.231,1,0,2,0,0,1,3,0,0,1.673,anomaly,lateral_movement,0.645631930077818,normal
 fda02847-986e-4f0f-b4bc-0933dcf2c10f,dev-58e72e31,edge_device,password,0,1.49,12.54,0,1,0,0.365,1,0,3,0,0,1,1,0,0,1.478,normal,,0.007370945133752038,normal
 6ccd0362-9423-4e24-8c4f-76f0859c2062,usr-michellecoleman,user,biometric,0,2.75,1.58,1,1,0,3.039,1,0,2,0,0,1,4,0,0,1.52,anomaly,lateral_movement,0.6933764357521011,normal
-d7cc1c4a-9eb1-4bf8-b979-42c69febd720,usr-michellecoleman,user,biometric,0,2.75,1.58,1,1,0,3.005,2,1,2,0,0,1,5,0,1,1.924,anomaly,lateral_movement,1.0,lateral_movement
+d7cc1c4a-9eb1-4bf8-b979-42c69febd720,usr-michellecoleman,user,biometric,0,2.75,1.58,1,1,0,3.005,2,1,2,0,0,1,5,0,1,1.924,anomaly,lateral_movement,1.0,honeytoken_access
 bf2dc6bf-9e8f-4ff1-b313-fde238b434d2,svc-cynthia05,service_account,password,0,1.541,11.58,0,1,0,0.099,2,0,4,0,0,1,1,0,0,0.755,normal,,0.01925880168093879,normal
 a8501958-9ea7-4094-885c-5df8520f0dc2,usr-michellecoleman,user,biometric,0,2.75,1.58,1,1,0,3.864,3,0,2,0,0,1,6,0,0,0.875,anomaly,lateral_movement,0.3589650517991869,normal
 7f0c67d6-3bc3-49d4-997d-423229df903c,svc-elizabeth65,service_account,token,0,1.574,13.15,0,1,0,0.506,3,0,5,0,0,1,1,0,0,0.503,normal,,0.03230686043601156,normal
@@ -13372,7 +13372,7 @@ ad01b54d-ac93-458a-ab98-1cf9ad47fdb8,svc-tommy79,service_account,token,0,0.435,4
 efbaf0a1-89bb-4de4-9336-3f929d55f16d,usr-gabriellecameron,user,certificate,0,0.406,16.66,0,1,0,0.041,1,0,5,0,0,1,1,0,0,1.075,normal,,0.013294474518652084,normal
 5675cb3f-9878-4306-8f92-bd0d2ea35199,usr-william66,user,biometric,0,1.333,0.0,1,1,0,0.58,3,0,1,1,0,1,6,1,0,0.62,anomaly,lateral_movement,0.4513813250938905,normal
 3dba5e6a-4651-453f-9f17-36e76d29a5bd,svc-howelljohn,service_account,password,0,0.648,8.91,0,1,0,0.259,2,0,3,0,0,1,2,0,0,0.425,normal,,0.03541662192309998,normal
-2dc1dac1-f681-454b-bdc7-dbb271b155b2,usr-william66,user,biometric,0,1.333,0.0,1,1,0,0.92,2,0,1,1,0,1,7,1,1,1.21,anomaly,lateral_movement,1.0,normal
+2dc1dac1-f681-454b-bdc7-dbb271b155b2,usr-william66,user,biometric,0,1.333,0.0,1,1,0,0.92,2,0,1,1,0,1,7,1,1,1.21,anomaly,lateral_movement,1.0,honeytoken_access
 c89d6181-6d61-4b99-bebf-7cd3ac55205b,usr-courtney86,user,token,0,1.612,9.3,0,1,0,0.945,2,0,2,0,0,1,1,0,0,0.291,normal,,0.026958511681709898,normal
 ad953416-b644-48a1-bada-728a91d6aadf,usr-elizabeth20,user,password,0,0.333,0.0,1,1,0,1.565,1,0,0,1,0,1,2,1,0,0.0,normal,,0.4246068160437487,normal
 88bb8acb-d706-436b-9d38-2db36546dbba,usr-rarnold,user,token,0,0.998,15.28,0,1,0,0.933,2,0,4,0,0,1,1,0,0,0.156,normal,,0.010243900049710406,normal

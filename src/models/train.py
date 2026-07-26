@@ -187,6 +187,13 @@ def train_pipeline(labeled_csv: str, out_dir: str = "models_out"):
     # the whole point is 100% detection independent of model confidence.
     honeytoken_hit = test_feat["accessed_honeytoken"] == 1
     blended_risk = np.where(honeytoken_hit, 1.0, blended_risk)
+    # Two label arrays, deliberately: metrics use the model's own
+    # unmodified prediction (so classification_report stays honest and
+    # doesn't get a phantom "honeytoken_access" category with 0 true
+    # examples dragging the macro average down); the analyst-facing
+    # dashboard output uses the overridden label so it's not confusingly
+    # displayed as "normal" next to a risk score of 1.0.
+    pred_labels_display = np.where(honeytoken_hit, "honeytoken_access", pred_labels)
 
     results = {}
     auc = roc_auc_score(y_test_bin, blended_risk)
@@ -225,7 +232,7 @@ def train_pipeline(labeled_csv: str, out_dir: str = "models_out"):
 
     test_feat_out = test_feat.copy()
     test_feat_out["risk_score"] = blended_risk
-    test_feat_out["predicted_type"] = pred_labels
+    test_feat_out["predicted_type"] = pred_labels_display
     test_feat_out.to_csv(f"{out_dir}/test_scored.csv", index=False)
 
     with open(f"{out_dir}/metrics.json", "w") as f:

@@ -17,7 +17,8 @@ def precompute(models_dir="models_out", out_path="models_out/dashboard_data.json
 
     X = df[FEATURE_COLS]
     explainer = build_explainer(clf, X)
-    rationales = explain_sessions(explainer, clf, le, X, df["predicted_type"].values)
+    rationales = explain_sessions(explainer, clf, le, X, df["predicted_type"].values,
+                                   risk_scores=df["risk_score"].values)
 
     df["rationale"] = [r["rationale"] for r in rationales]
     df["top_features"] = [json.dumps(r["top_features"]) for r in rationales]

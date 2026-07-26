@@ -172,6 +172,22 @@ rather than intuition.
 - **Concept drift is not yet automated.** Retraining on a rolling window is
   supported by the architecture but not scheduled/automated in this PoC.
 
+### Another real bug found and fixed: model-disagreement rationale gap
+Live dashboard review surfaced a subtler consistency issue: the blended
+risk score combines two models (classifier + IsolationForest), but the
+"why flagged" explanation only looked at the classifier's own top guess.
+When the classifier's top guess was "normal" but the *blended* score was
+still high (typically because IsolationForest independently flagged
+something unusual the classifier wasn't confident enough to attribute to
+a specific attack type), the analyst saw a risk score of ~0.96 next to the
+text "No anomaly indicators triggered" — a direct contradiction. Fixed in
+`explain.py`: when the predicted class is "normal" but risk exceeds 0.6,
+the rationale now explains using the features that pushed hardest *away*
+from "normal" in the SHAP attribution, framed as "elevated risk despite no
+single attack pattern matching confidently — recommend manual review,"
+rather than silently telling the analyst nothing is wrong when the score
+says otherwise.
+
 ## 6. Path to Production
 
 ### Relationship to Prior Work
